@@ -1,6 +1,6 @@
 {
     "name": "Bindery",
-    "description": "Turns your notes into a library of shelves, books, chapters and pages. Read page by page or as a whole book, drag pages and chapters into order, add tags and stars, search everything, start pages from templates, and print a book or download it as one file. Every page is an ordinary note that you edit in the normal TriliumPlus editor.\n\nTo start, open the Bindery note after importing it. The guide on the first shelf shows you around.\n\nInspired by how BookStack organizes books. Bindery is a separate app, not affiliated with BookStack, and uses none of its code or artwork.",
+    "description": "Turns your notes into a library of shelves, books, chapters and pages. Read page by page or as a whole book, drag pages and chapters into order, add tags and stars, search everything, start pages from templates, and print a book or download it as one file. Every page is an ordinary note that you edit in the normal TriliumPlus editor.\n\nTo start, open the Bindery note after importing it. The guide on the first shelf shows you around, and Watch the tutorial at the top opens a short video.\n\nInspired by how BookStack organizes books. Bindery is a separate app, not affiliated with BookStack, and uses none of its code or artwork.",
     "contact": "rudy.hinojosa@lightwavelibrary.com",
     "author": "magazinebrute",
     "authorId": 2176542,
@@ -10,5 +10,5 @@
     "reviewed": true,
     "published": "2026-12-27",
     "updated": "2026-12-27",
-    "issue": 3
+    "issue": 5
 }

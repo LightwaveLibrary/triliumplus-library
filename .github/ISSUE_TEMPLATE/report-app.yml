@@ -1,0 +1,18 @@
+name: Report an application
+description: Tell us about an app that is harmful, broken or shared without permission.
+title: "Report: "
+labels: [app-report]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Name of Application
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong with it?
+      description: This report is public. Don't include personal data.
+    validations:
+      required: true

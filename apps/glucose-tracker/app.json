@@ -1,0 +1,14 @@
+{
+    "name": "Glucose Tracker",
+    "description": "Log your blood glucose readings and see the average of all of them, 7-day and 30-day averages, your lowest and highest readings, and an average for each day.\n\nAfter importing it, open the Glucose Tracker note, type a reading in mg/dL, pick a context such as Fasting or After meal, and click Add reading. Each reading becomes a row in the Readings table, where you can edit or delete it. Leave the \"Tracker setup\" note alone, because the tracker depends on it.\n\nThis app is for keeping records. It doesn't give medical advice.",
+    "contact": null,
+    "author": "magazinebrute",
+    "authorId": 2176542,
+    "scripts": "frontend",
+    "icon": "bx bx-droplet",
+    "noteCount": 6,
+    "reviewed": true,
+    "published": "2026-12-27",
+    "updated": "2026-12-27",
+    "issue": null
+}

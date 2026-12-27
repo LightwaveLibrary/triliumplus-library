@@ -1,0 +1,113 @@
+const SCRIPT_LABELS = {
+    none: "No JavaScript",
+    frontend: "Uses JavaScript",
+    backend: "Needs server scripts"
+};
+const RISKS = {
+    none: "TriliumPlus did not make this app and does not guarantee it. It contains no scripts, but check what it adds to your notes.",
+    frontend: "TriliumPlus did not make this app and does not guarantee it. Its scripts run with your access, so a harmful app could read, change or delete your notes. Back up your notes first.",
+    backend: "TriliumPlus did not make this app and does not guarantee it. Its scripts run on the server, where a harmful app could reach every user's notes. Server scripts are off by default, and an administrator has to turn them on."
+};
+
+const $ = (id) => document.getElementById(id);
+let apps = [];
+let opened = null;
+
+$("search").addEventListener("input", render);
+$("no-scripts").addEventListener("change", render);
+$("close").addEventListener("click", () => $("details").close());
+$("accept").addEventListener("change", () => { $("download").disabled = !$("accept").checked; });
+$("download").addEventListener("click", () => {
+    const link = create("a");
+    link.href = opened.file;
+    link.download = `${opened.id}.zip`;
+    link.click();
+});
+
+try {
+    const response = await fetch("index.json", { cache: "no-cache" });
+    if (!response.ok) {
+        throw new Error(`index.json answered ${response.status}`);
+    }
+    const index = await response.json();
+    apps = index.apps;
+    const issues = `https://github.com/${index.repository}/issues/new?template=`;
+    showLinks("submit", `${issues}submit-app.yml`);
+    showLinks("report", `${issues}report-app.yml`);
+    render();
+} catch (e) {
+    console.error(e);
+    $("status").textContent = "The apps can't be loaded right now. Try again in a few minutes.";
+}
+
+function render() {
+    const words = $("search").value.toLowerCase().split(/\s+/).filter(Boolean);
+    const found = apps.filter((app) => {
+        const text = `${app.name} ${app.description} ${app.author}`.toLowerCase();
+        return words.every((word) => text.includes(word)) && !($("no-scripts").checked && app.scripts !== "none");
+    });
+    $("status").textContent = found.length ? `${found.length} ${found.length === 1 ? "app" : "apps"}` : "No apps match.";
+    $("apps").replaceChildren(...found.map(card));
+}
+
+function card(app) {
+    const item = create("li");
+    const button = create("button", "card");
+    button.type = "button";
+    button.append(
+        create("span", "name", app.name),
+        create("span", "summary", app.description),
+        create("span", "meta", `by ${app.author}`),
+        badges(app)
+    );
+    button.addEventListener("click", () => open(app));
+    item.append(button);
+    return item;
+}
+
+function badges(app) {
+    const row = create("span", "badges");
+    row.append(create("span", `badge ${app.scripts}`, SCRIPT_LABELS[app.scripts]));
+    if (!app.reviewed) {
+        row.append(create("span", "badge unreviewed", "Not reviewed"));
+    }
+    return row;
+}
+
+function open(app) {
+    opened = app;
+    $("details-name").textContent = app.name;
+    $("details-meta").replaceChildren(
+        `by ${app.author} · updated ${app.updated} · ${app.noteCount} ${app.noteCount === 1 ? "note" : "notes"} · ${formatSize(app.size)}`,
+        badges(app)
+    );
+    $("details-description").textContent = app.description;
+    $("details-contact").replaceChildren();
+    if (app.contact) {
+        const mail = create("a", "", app.contact);
+        mail.href = `mailto:${app.contact}`;
+        $("details-contact").append("Questions or comments: ", mail);
+    }
+    $("details-risk").textContent = RISKS[app.scripts] + (app.reviewed ? "" : " Nobody has reviewed it yet.");
+    $("accept").checked = false;
+    $("download").disabled = true;
+    $("details").showModal();
+}
+
+function formatSize(bytes) {
+    return bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`;
+}
+
+function showLinks(name, href) {
+    for (const link of document.querySelectorAll(`[data-link="${name}"]`)) {
+        link.href = href;
+        link.hidden = false;
+    }
+}
+
+function create(tag, className = "", text = "") {
+    const element = document.createElement(tag);
+    element.className = className;
+    element.textContent = text;
+    return element;
+}

@@ -1,0 +1,62 @@
+name: Share an application
+description: Add your TriliumPlus application to the public library, or update one you shared before.
+title: "App: "
+labels: [app-submission]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Everything on this form is public, including the zip file and the email address.
+
+        To make the zip, right-click the app's main note in TriliumPlus, choose **Export**, then **Text as HTML** under **This note & subnotes**. If the menu has no such heading, put the note inside another note and export that one. **Remove your own notes and personal data first**, such as health readings.
+
+        To update an app you already shared, send the form again with the same name.
+  - type: input
+    id: name
+    attributes:
+      label: Name of Application
+      placeholder: Glucose Tracker
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe Application
+      description: What does it do, and how do people start using it after importing it?
+    validations:
+      required: true
+  - type: dropdown
+    id: scripts
+    attributes:
+      label: Does this application require JavaScript to be enabled on TriliumPlus?
+      description: The zip is also checked for scripts, and the library shows what the check finds.
+      options:
+        - "Yes"
+        - "No"
+        - "I'm not sure"
+    validations:
+      required: true
+  - type: input
+    id: contact
+    attributes:
+      label: Contact email for questions or comments
+      description: Optional. It's shown publicly in the library.
+    validations:
+      required: false
+  - type: upload
+    id: file
+    attributes:
+      label: Application zip file
+      description: One zip exported from TriliumPlus, up to 25 MB.
+    validations:
+      required: true
+      accept: ".zip"
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Before you share
+      options:
+        - label: I made this application or have permission to share it, and anyone may use it for free.
+          required: true
+        - label: The zip contains no passwords, private notes or personal data.
+          required: true

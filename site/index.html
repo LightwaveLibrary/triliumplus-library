@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+    <title>TriliumPlus App Library</title>
+    <meta name="description" content="Free applications for TriliumPlus, shared by the people who made them.">
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="app.js"></script>
+</head>
+<body>
+    <header>
+        <a class="brand" href="./">TriliumPlus <span>App Library</span></a>
+        <a class="button" data-link="submit" hidden>Share your app</a>
+    </header>
+    <main>
+        <h1>Apps for your notes</h1>
+        <p class="lead">Applications that people built inside TriliumPlus and share for free. Import one and it becomes part of your notes.</p>
+        <div class="filters">
+            <input type="search" id="search" placeholder="Search apps" aria-label="Search apps">
+            <label><input type="checkbox" id="no-scripts"> Only apps without JavaScript</label>
+        </div>
+        <p id="status" role="status">Loading the apps…</p>
+        <ul id="apps"></ul>
+        <section class="how">
+            <h2>How to import an app</h2>
+            <ol>
+                <li>In TriliumPlus, right-click the note that should hold the app and choose <b>Import into note</b>.</li>
+                <li>Pick <b>App Library</b>, choose the app and select <b>Import app</b>.</li>
+            </ol>
+            <p>If your TriliumPlus doesn't list the App Library yet, download the zip here and choose it under <b>Files &amp; other formats</b>. Apps that use JavaScript only work with <b>Safe import</b> turned off, under <b>Options</b>.</p>
+        </section>
+    </main>
+    <footer>Apps are made by their authors, not by TriliumPlus. Use them at your own risk. <a data-link="report" hidden>Report an app</a></footer>
+
+    <dialog id="details" aria-labelledby="details-name">
+        <h2 id="details-name" tabindex="-1" autofocus></h2>
+        <p class="meta" id="details-meta"></p>
+        <p class="description" id="details-description"></p>
+        <p id="details-contact"></p>
+        <div class="risk">
+            <h3>Use this app at your own risk</h3>
+            <p id="details-risk"></p>
+            <label><input type="checkbox" id="accept"> I understand and accept the risk</label>
+        </div>
+        <div class="actions">
+            <button type="button" class="secondary" id="close">Close</button>
+            <button type="button" id="download" disabled>Download zip</button>
+        </div>
+    </dialog>
+</body>
+</html>

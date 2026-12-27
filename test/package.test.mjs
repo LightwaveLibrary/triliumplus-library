@@ -44,6 +44,7 @@ test("refuses files that aren't a safe TriliumPlus export", () => {
         [ makeZip({ "!!!meta.json": "{" }), /can't be read/ ],
         [ makeZip({ "!!!meta.json": "null" }), /doesn't list any notes/ ],
         [ makeZip({ "!!!meta.json": '{"files":[]}' }), /doesn't contain any notes/ ],
+        [ makeZip({ "!!!meta.json": '{"files":[{"title":"App"},{"noImport":true,"dataFileName":"assets/scripts.js"}]}' }), /Static website/ ],
         [ makeExport({}, { "../evil.js": "x" }), /outside the archive/ ],
         [ makeExport({}, { "C:/evil.js": "x" }), /outside the archive/ ],
         [ makeZip({ "!!!meta.json": "{}" }, { flags: 1 }), /password-protected/ ],

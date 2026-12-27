@@ -8,7 +8,7 @@ body:
       value: |
         Everything on this form is public, including the zip file and the email address.
 
-        To make the zip, right-click the app's main note in TriliumPlus, choose **Export**, then **Text as HTML** under **This note & subnotes**. If the menu has no such heading, put the note inside another note and export that one. **Remove your own notes and personal data first**, such as health readings.
+        To make the zip, right-click the app's main note in TriliumPlus, choose **Export**, then **Text as HTML** under **This note & subnotes**. If the menu has no such heading, put the note inside another note and export that one. Don't use **Static website**: apps exported that way don't work. **Remove your own notes and personal data first**, such as health readings.
 
         To update an app you already shared, send the form again with the same name.
   - type: input

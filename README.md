@@ -1,8 +1,8 @@
 # TriliumPlus App Library
 
-Free applications for [TriliumPlus](https://github.com/magazinebrute/trilliumplus), shared by the people who made them.
+Free applications for [TriliumPlus](https://github.com/LightwaveLibrary/triliumplus), shared by the people who made them.
 
-- **Browse the apps:** https://magazinebrute.github.io/triliumplus-library/
+- **Browse the apps:** https://lightwavelibrary.github.io/triliumplus-library/
 - **Share an app:** [fill in the form](../../issues/new?template=submit-app.yml) and attach its zip. You need a free GitHub account.
 - **Report an app:** [tell us what is wrong](../../issues/new?template=report-app.yml).
 

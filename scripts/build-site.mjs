@@ -4,7 +4,7 @@ import { COMMUNITY_LINKS } from "../community/apps.mjs";
 import { CATEGORIES } from "../lib/categories.mjs";
 import { Catalog } from "../lib/catalog.mjs";
 
-const repository = process.env.GITHUB_REPOSITORY ?? "magazinebrute/triliumplus-library";
+const repository = process.env.GITHUB_REPOSITORY ?? "LightwaveLibrary/triliumplus-library";
 const catalog = new Catalog(".");
 const index = {
     ...catalog.toIndex(repository),

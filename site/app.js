@@ -11,6 +11,8 @@ const RISKS = {
 
 const $ = (id) => document.getElementById(id);
 let apps = [];
+let categories = [];
+let category = "all";
 let opened = null;
 
 $("search").addEventListener("input", render);
@@ -31,6 +33,7 @@ try {
     }
     const index = await response.json();
     apps = index.apps;
+    categories = index.categories;
     const issues = `https://github.com/${index.repository}/issues/new?template=`;
     showLinks("submit", `${issues}submit-app.yml`);
     showLinks("report", `${issues}report-app.yml`);
@@ -48,8 +51,36 @@ function render() {
         const text = `${app.name} ${app.description} ${app.author}`.toLowerCase();
         return words.every((word) => text.includes(word)) && !($("no-scripts").checked && app.scripts !== "none");
     });
-    $("status").textContent = found.length ? `${found.length} ${found.length === 1 ? "app" : "apps"}` : "No apps match.";
-    $("apps").replaceChildren(...found.map(card));
+    const inCategory = (id) => found.filter((app) => id === "all" || app.category === id);
+    $("categories").hidden = false;
+    $("categories").replaceChildren(...[ { id: "all", name: "All" }, ...categories ]
+        .map(({ id, name }) => categoryButton(id, `${name} (${inCategory(id).length})`)));
+
+    const shown = inCategory(category);
+    $("status").textContent = shown.length ? `${shown.length} ${shown.length === 1 ? "app" : "apps"}` : "No apps match.";
+    $("apps").replaceChildren(...categories
+        .filter(({ id }) => (category === "all" || category === id) && inCategory(id).length)
+        .map(({ id, name }) => section(name, inCategory(id))));
+}
+
+function categoryButton(id, text) {
+    const button = create("button", "category", text);
+    button.type = "button";
+    button.setAttribute("aria-pressed", String(id === category));
+    button.addEventListener("click", () => {
+        category = id;
+        render();
+        $("categories").querySelector("[aria-pressed=true]").focus();
+    });
+    return button;
+}
+
+function section(name, found) {
+    const element = create("section");
+    const list = create("ul", "cards");
+    list.append(...found.map(card));
+    element.append(create("h2", "", name), list);
+    return element;
 }
 
 function card(app) {

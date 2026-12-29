@@ -1,6 +1,7 @@
 {
     "name": "Ferra Theme",
     "description": "A warm dark theme in earthy browns, greens and rose, built on the Ferra color palette by Casper Storm.\n\nTo use it, import it, open Options, then Appearance, choose the theme and reload the page. If TriliumPlus then offers its new theme, click Dismiss to keep this one.\n\nMade by AmadeusGraves. Original: https://github.com/AmadeusGraves/trillium-next-ferra-theme\nLicense: Apache-2.0.",
+    "category": "themes",
     "contact": null,
     "author": "AmadeusGraves",
     "authorId": 18572939,

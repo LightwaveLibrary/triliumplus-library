@@ -1,6 +1,7 @@
 {
     "name": "Color Theme Collection",
     "description": "18 color themes in one import. Dark: Black Sand, Catppuccin, Ethereal, Everforest, Gruvbox, Hackerman, Jade Horse, Kanagawa, Lumon, Miasma, Nord, Nothing and Tokyo Night. Light: Catppuccin Latte, Flexoki Light, Lupine, Rosé Pine and White.\n\nTo use it, import it, open Options, then Appearance, choose the theme and reload the page. If TriliumPlus then offers its new theme, click Dismiss to keep this one.\n\nMade by lookiyam-94. Original: https://github.com/lookiyam-94/trilium-themes\nLicense: MIT.",
+    "category": "themes",
     "contact": null,
     "author": "lookiyam-94",
     "authorId": 250695888,

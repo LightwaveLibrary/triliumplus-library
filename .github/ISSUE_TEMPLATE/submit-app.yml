@@ -26,6 +26,17 @@ body:
     validations:
       required: true
   - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      description: Themes change how TriliumPlus looks, icon packs included. Utilities help you get something done. Misc is for everything else.
+      options:
+        - Themes
+        - Utilities
+        - Misc
+    validations:
+      required: true
+  - type: dropdown
     id: scripts
     attributes:
       label: Does this application require JavaScript to be enabled on TriliumPlus?

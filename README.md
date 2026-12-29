@@ -28,6 +28,10 @@ An approval publishes only what was checked. If the form or the zip changes in b
 
 `community/apps.mjs` lists extensions that other people published on GitHub under a license that allows sharing them. `node scripts/add-community-apps.mjs <folder with the clones>` packs the reviewed version of each one into `apps/`, unchanged, with the author, the license and a link to the original. Extensions without such a license are only linked, never copied. If an author asks for theirs to be removed, delete its folder and its entry.
 
+### Categories
+
+Every app is in one category: Themes (icon packs included), Utilities or Misc. The person who shares it picks the category in the form. To move an app, change `category` in its `app.json`, and in `community/apps.mjs` if it is listed there. The list is in `lib/categories.mjs`.
+
 ### How it works
 
 `.github/workflows/submission.yml` handles the form and saves each app to `apps/<id>/`. `.github/workflows/pages.yml` builds the website and the `index.json` that TriliumPlus reads. Nothing in a submitted zip is ever run.

@@ -1,6 +1,7 @@
 {
     "name": "Peptide Calculator",
     "description": "Works out how much to draw and which syringe size to use, so you don't have to guess. Not medical advice.",
+    "category": "utilities",
     "contact": "rudy.hinojosa@lightwavelibrary.com",
     "author": "magazinebrute",
     "authorId": 2176542,

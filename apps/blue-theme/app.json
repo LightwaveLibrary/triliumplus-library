@@ -1,6 +1,7 @@
 {
     "name": "Blue Theme",
     "description": "A blue theme with a light and a dark version, more compact spacing and colored headings.\n\nTo use it, import it, open Options, then Appearance, choose the theme and reload the page. If TriliumPlus then offers its new theme, click Dismiss to keep this one.\n\nMade by SiriusXT. Original: https://github.com/SiriusXT/trilium-theme-blue\nLicense: MIT.",
+    "category": "themes",
     "contact": null,
     "author": "SiriusXT",
     "authorId": 37627919,

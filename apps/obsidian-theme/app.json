@@ -1,6 +1,7 @@
 {
     "name": "Obsidian Theme",
     "description": "A dark theme inspired by the look of Obsidian.\n\nTo use it, import it, open Options, then Appearance, choose the theme and reload the page. If TriliumPlus then offers its new theme, click Dismiss to keep this one.\n\nMade by greengeek. Original: https://github.com/greengeek/trilium-obsidian-theme\nLicense: GPL-3.0.",
+    "category": "themes",
     "contact": null,
     "author": "greengeek",
     "authorId": 47870136,

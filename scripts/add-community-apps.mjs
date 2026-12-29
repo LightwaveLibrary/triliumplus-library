@@ -41,6 +41,7 @@ for (const app of COMMUNITY_APPS.filter((app) => !ids.length || ids.includes(app
     catalog.save(app.id, {
         name: app.name,
         description: `${app.description}\n\n${app.steps}${fontsOnly}\n\nMade by ${author}. Original: ${source}\nLicense: ${app.license}.`,
+        category: app.category,
         contact: null,
         author,
         authorId: app.authorId,

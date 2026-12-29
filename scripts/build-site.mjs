@@ -1,12 +1,14 @@
 import { cpSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 
 import { COMMUNITY_LINKS } from "../community/apps.mjs";
+import { CATEGORIES } from "../lib/categories.mjs";
 import { Catalog } from "../lib/catalog.mjs";
 
 const repository = process.env.GITHUB_REPOSITORY ?? "magazinebrute/triliumplus-library";
 const catalog = new Catalog(".");
 const index = {
     ...catalog.toIndex(repository),
+    categories: Object.entries(CATEGORIES).map(([ id, name ]) => ({ id, name })),
     links: COMMUNITY_LINKS.map(({ repo, ...link }) => ({ ...link, author: repo.split("/")[0], url: `https://github.com/${repo}` }))
 };
 

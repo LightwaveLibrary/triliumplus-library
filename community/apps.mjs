@@ -16,7 +16,7 @@ const widget = (path, title, children) => ({ ...script(path, title, children), l
 
 export const COMMUNITY_APPS = [
     {
-        id: "blue-theme", name: "Blue Theme", icon: "bx bx-palette",
+        id: "blue-theme", name: "Blue Theme", category: "themes", icon: "bx bx-palette",
         repo: "SiriusXT/trilium-theme-blue", commit: "93fa2ab9ad9b7ff3925d1bd8213c253569e51170",
         authorId: 37627919, license: "MIT",
         description: "A blue theme with a light and a dark version, more compact spacing and colored headings.",
@@ -27,7 +27,7 @@ export const COMMUNITY_APPS = [
         ]
     },
     {
-        id: "allure-theme", name: "Allure Theme", icon: "bx bx-palette",
+        id: "allure-theme", name: "Allure Theme", category: "themes", icon: "bx bx-palette",
         repo: "JadeVane/Allure", commit: "474b25a4f52530961b0e39222144524d0f5a0e5f",
         authorId: 34258753, license: "MPL-2.0",
         description: "A minimalist theme with a light and a dark version that puts the focus on your note.",
@@ -38,7 +38,7 @@ export const COMMUNITY_APPS = [
         ]
     },
     {
-        id: "lightpad-theme", name: "Lightpad Theme", icon: "bx bx-palette",
+        id: "lightpad-theme", name: "Lightpad Theme", category: "themes", icon: "bx bx-palette",
         repo: "ohmstance/trilium-lightpad-theme", commit: "9a3b7e5521594bb8539fffa3f0c2f9e20dde5774",
         authorId: 58171737, license: "MIT",
         description: "A light theme with more space between elements.",
@@ -46,7 +46,7 @@ export const COMMUNITY_APPS = [
         notes: [ { ...theme("Lightpad.css", "Lightpad", "lightpad"), children: [ font("Lightpad/asset/Inter.woff2", "themes/Lightpad/Inter.woff2") ] } ]
     },
     {
-        id: "linen-theme", name: "Linen Theme", icon: "bx bx-palette",
+        id: "linen-theme", name: "Linen Theme", category: "themes", icon: "bx bx-palette",
         repo: "mondayrobot/trilium-linen-theme", commit: "b254f0a0979f8e992e00033ef775bfafd727f3ee",
         authorId: 14164959, license: "AGPL-3.0",
         description: "A minimal, airy light theme with a serif font for your notes.",
@@ -57,7 +57,7 @@ export const COMMUNITY_APPS = [
         ] } ]
     },
     {
-        id: "obsidian-theme", name: "Obsidian Theme", icon: "bx bx-palette",
+        id: "obsidian-theme", name: "Obsidian Theme", category: "themes", icon: "bx bx-palette",
         repo: "greengeek/trilium-obsidian-theme", commit: "eee12c2c513a78dc65d98b962f40d56a19a91926",
         authorId: 47870136, license: "GPL-3.0",
         description: "A dark theme inspired by the look of Obsidian.",
@@ -65,7 +65,7 @@ export const COMMUNITY_APPS = [
         notes: [ theme("Obsidian.css", "Obsidian", "Obsidian") ]
     },
     {
-        id: "vs-code-dark-theme", name: "VS Code Dark Theme", icon: "bx bx-palette",
+        id: "vs-code-dark-theme", name: "VS Code Dark Theme", category: "themes", icon: "bx bx-palette",
         repo: "greengeek/trilium-vscode-dark-theme", commit: "2aa9da03b97e075412e21a8f40a8fc6ee87585bc",
         authorId: 47870136, license: "GPL-3.0",
         description: "A dark theme inspired by the default dark theme of Visual Studio Code.",
@@ -73,7 +73,7 @@ export const COMMUNITY_APPS = [
         notes: [ theme("vscode-dark.css", "VS Code Dark", "VSCode-Dark") ]
     },
     {
-        id: "chameleon-theme", name: "Chameleon Theme", icon: "bx bx-palette",
+        id: "chameleon-theme", name: "Chameleon Theme", category: "themes", icon: "bx bx-palette",
         repo: "DavidFuchs/trilium-chameleon-theme", commit: "2d579d1db5b179398fb21f3acfcfeddcad35e220",
         authorId: 749615, license: "MIT",
         description: "A theme with a light and a dark version whose colors all follow one accent color that you can change.",
@@ -87,7 +87,7 @@ export const COMMUNITY_APPS = [
         ]
     },
     {
-        id: "ferra-theme", name: "Ferra Theme", icon: "bx bx-palette",
+        id: "ferra-theme", name: "Ferra Theme", category: "themes", icon: "bx bx-palette",
         repo: "AmadeusGraves/trillium-next-ferra-theme", commit: "752950675565249da6e16d7f588ad467e39d74e4",
         authorId: 18572939, license: "Apache-2.0",
         description: "A warm dark theme in earthy browns, greens and rose, built on the Ferra color palette by Casper Storm.",
@@ -95,7 +95,7 @@ export const COMMUNITY_APPS = [
         notes: [ theme("ferrav2.css", "Ferra", "ferrav2", "next-dark") ]
     },
     {
-        id: "color-theme-collection", name: "Color Theme Collection", icon: "bx bx-palette",
+        id: "color-theme-collection", name: "Color Theme Collection", category: "themes", icon: "bx bx-palette",
         repo: "lookiyam-94/trilium-themes", commit: "7e65938c919499cf3c6b65200d2b19e9b3c1f951",
         authorId: 250695888, license: "MIT",
         description: "18 color themes in one import. Dark: Black Sand, Catppuccin, Ethereal, Everforest, Gruvbox, Hackerman, Jade Horse, Kanagawa, Lumon, Miasma, Nord, Nothing and Tokyo Night. Light: Catppuccin Latte, Flexoki Light, Lupine, Rosé Pine and White.",
@@ -110,7 +110,7 @@ export const COMMUNITY_APPS = [
         ].map(([ name, title, base = "next-dark" ]) => theme(`themes/${name}.css`, title, name, base))
     },
     {
-        id: "font-awesome-icons", name: "Font Awesome Icons",
+        id: "font-awesome-icons", name: "Font Awesome Icons", category: "themes",
         repo: "hulmgulm/trilium-icons", commit: "80021cfa5fdbc3dff4b3e2aaa4898e9bdac9f8b5",
         authorId: 12165268, license: "WTFPL; the fonts by Fonticons are under the SIL Open Font License",
         description: "Adds the free Font Awesome icons and brand logos to the note icon picker.",
@@ -118,7 +118,7 @@ export const COMMUNITY_APPS = [
         zip: "Font-Awesome Icon Packs.zip"
     },
     {
-        id: "material-design-icons", name: "Material Design Icons",
+        id: "material-design-icons", name: "Material Design Icons", category: "themes",
         repo: "hulmgulm/trilium-icons", commit: "80021cfa5fdbc3dff4b3e2aaa4898e9bdac9f8b5",
         authorId: 12165268, license: "WTFPL; the font by Google is under Apache-2.0",
         description: "Adds Google's Material Design icons to the note icon picker.",
@@ -126,7 +126,7 @@ export const COMMUNITY_APPS = [
         zip: "Material Design Icon Pack.zip"
     },
     {
-        id: "emoji-icons", name: "Emoji Icons",
+        id: "emoji-icons", name: "Emoji Icons", category: "themes",
         repo: "hulmgulm/trilium-icons", commit: "80021cfa5fdbc3dff4b3e2aaa4898e9bdac9f8b5",
         authorId: 12165268, license: "WTFPL; the Noto Color Emoji font by Google is under the SIL Open Font License",
         description: "Lets you use color emoji as note icons.",
@@ -134,7 +134,7 @@ export const COMMUNITY_APPS = [
         zip: "Trilium Emoji Icon Pack.zip"
     },
     {
-        id: "tomato-timer", name: "Tomato Timer", icon: "bx bx-timer",
+        id: "tomato-timer", name: "Tomato Timer", category: "utilities", icon: "bx bx-timer",
         repo: "Nriver/tomato-timer-widget", commit: "1728f5795f057dffcbb58d827217e4a271bca379",
         authorId: 6752679, license: "AGPL-3.0",
         description: "A Pomodoro timer under your notes: 25 minutes of work, then a 5 minute break, with a sound and a notification.",
@@ -146,7 +146,7 @@ export const COMMUNITY_APPS = [
         ]) ]
     },
     {
-        id: "privacy-mode", name: "Privacy Mode", icon: "bx bx-low-vision",
+        id: "privacy-mode", name: "Privacy Mode", category: "utilities", icon: "bx bx-low-vision",
         repo: "Nriver/privacy-mode", commit: "ea349b2458f300ad3f8485dcc15f9a06f0ed3935",
         authorId: 6752679, license: "AGPL-3.0",
         description: "Blurs the note tree, titles and tabs with one click, or locks the screen behind a password when you step away.\n\nIt only hides what is on the screen. It doesn't encrypt your notes, so use protected notes for real secrets.",
@@ -156,7 +156,7 @@ export const COMMUNITY_APPS = [
         ]) ]
     },
     {
-        id: "swap-enter", name: "Swap Enter", icon: "bx bx-transfer",
+        id: "swap-enter", name: "Swap Enter", category: "utilities", icon: "bx bx-transfer",
         repo: "Nriver/swap-enter-widget", commit: "027a3373cfdc6ba6076b6761d4250cb989ae4c8d",
         authorId: 6752679, license: "AGPL-3.0",
         description: "Swaps Enter and Shift+Enter in text notes, so Enter starts a new line and Shift+Enter a new paragraph. Lists keep working as usual.",
@@ -164,7 +164,7 @@ export const COMMUNITY_APPS = [
         notes: [ widget("Swap Enter.js", "Swap Enter") ]
     },
     {
-        id: "dice-roller", name: "D&D Dice Roller", icon: "bx bx-dice-6",
+        id: "dice-roller", name: "D&D Dice Roller", category: "misc", icon: "bx bx-dice-6",
         repo: "AzzyB/trilium-dnd-dice", commit: "0e38fb1aa6e1e588cc2880f0e0a9036ec9791091",
         authorId: 95762556, license: "GPL-3.0",
         description: "Rolls D4, D6, D8, D10, D12 and D20 dice in the right sidebar and adds up the total.",

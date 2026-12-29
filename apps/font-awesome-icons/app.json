@@ -1,6 +1,7 @@
 {
     "name": "Font Awesome Icons",
     "description": "Adds the free Font Awesome icons and brand logos to the note icon picker.\n\nReload the page after importing it, then click the icon of a note to pick one.\n\nThis app contains no scripts. It is listed as using JavaScript only because its fonts need a full import.\n\nMade by hulmgulm. Original: https://github.com/hulmgulm/trilium-icons\nLicense: WTFPL; the fonts by Fonticons are under the SIL Open Font License.",
+    "category": "themes",
     "contact": null,
     "author": "hulmgulm",
     "authorId": 12165268,

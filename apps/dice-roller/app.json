@@ -1,6 +1,7 @@
 {
     "name": "D&D Dice Roller",
     "description": "Rolls D4, D6, D8, D10, D12 and D20 dice in the right sidebar and adds up the total.\n\nReload the page after importing it, then open the right sidebar and click the puzzle piece.\n\nMade by AzzyB. Original: https://github.com/AzzyB/trilium-dnd-dice\nLicense: GPL-3.0.",
+    "category": "misc",
     "contact": null,
     "author": "AzzyB",
     "authorId": 95762556,

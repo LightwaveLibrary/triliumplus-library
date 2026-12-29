@@ -4,6 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { beforeEach, test } from "node:test";
 
+import { CATEGORIES } from "../lib/categories.mjs";
 import { Catalog } from "../lib/catalog.mjs";
 import { parseSubmission } from "../lib/form.mjs";
 import { handleSubmission } from "../lib/submission.mjs";
@@ -27,13 +28,15 @@ test("reads the form and reports each problem", () => {
     assert.deepEqual(problems, []);
     assert.deepEqual(submission, {
         id: "creme-brulee-2", name: "Crème Brûlée 2", description: "Works out how much liquid to draw.",
-        contact: "ann@example.org", saysScripts: "Yes", fileUrl: "https://github.com/user-attachments/files/123/app.zip"
+        category: "utilities", contact: "ann@example.org", saysScripts: "Yes", fileUrl: "https://github.com/user-attachments/files/123/app.zip"
     });
 
     const count = (values) => parseSubmission(makeForm(values)).problems.length;
     assert.equal(count({ name: "_No response_" }), 1);
     assert.equal(count({ name: "???" }), 1);
     assert.equal(count({ description: "Too short" }), 1);
+    assert.equal(count({ category: "Games" }), 1);
+    assert.equal(count({ category: "" }), 0);
     assert.equal(count({ contact: "ann@example.org?bcc=x" }), 1);
     assert.equal(count({ file: "https://evil.example/app.zip" }), 1);
     assert.equal(count({ file: "https://github.com/user-attachments/files/1/a.zip https://github.com/user-attachments/files/2/b.zip" }), 1);
@@ -51,6 +54,7 @@ test("waits for approval, then publishes and closes", async () => {
     assert.equal(app.id, "peptide-calculator");
     assert.equal(app.reviewed, true);
     assert.equal(app.scripts, "frontend");
+    assert.equal(app.category, "utilities");
     assert.ok(closed && labels.has("published") && !labels.has("waiting-for-review"));
     assert.deepEqual(readFileSync(join(catalog.folder, app.id, "app.zip")), zip);
 
@@ -88,6 +92,25 @@ test("explains what to fix, and says when the form and the zip disagree", async 
     assert.equal(await send("edited", "immediately"), true);
     assert.ok(!labels.has("needs-changes"));
     assert.match(comments[1], /doesn't need JavaScript, but/);
+});
+
+test("keeps the category of an app when an older form has none", async () => {
+    await send("opened", "immediately");
+    issue.body = makeForm({ category: "" });
+    await send("edited", "immediately");
+    assert.equal(catalog.list()[0].category, "utilities");
+
+    issue.body = makeForm({ name: "Another App", category: "" });
+    await send("edited", "immediately");
+    assert.equal(catalog.get("another-app").category, "misc");
+});
+
+test("the form offers the categories of the library", () => {
+    const form = readFileSync(".github/ISSUE_TEMPLATE/submit-app.yml", "utf8");
+    assert.ok(form.includes(`options:\n${Object.values(CATEGORIES).map((label) => `        - ${label}\n`).join("")}`));
+    for (const app of new Catalog(".").list()) {
+        assert.ok(Object.hasOwn(CATEGORIES, app.category), app.id);
+    }
 });
 
 test("lets only the same person update an app, and can remove it", async () => {

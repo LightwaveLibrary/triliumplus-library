@@ -1,6 +1,7 @@
 {
     "name": "Lightpad Theme",
     "description": "A light theme with more space between elements.\n\nTo use it, import it, open Options, then Appearance, choose the theme and reload the page. If TriliumPlus then offers its new theme, click Dismiss to keep this one.\n\nThis app contains no scripts. It is listed as using JavaScript only because its fonts need a full import.\n\nMade by ohmstance. Original: https://github.com/ohmstance/trilium-lightpad-theme\nLicense: MIT.",
+    "category": "themes",
     "contact": null,
     "author": "ohmstance",
     "authorId": 58171737,

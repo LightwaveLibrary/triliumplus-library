@@ -1,6 +1,7 @@
 {
     "name": "Emoji Icons",
     "description": "Lets you use color emoji as note icons.\n\nReload the page after importing it, then click the icon of a note to pick one.\n\nThis app contains no scripts. It is listed as using JavaScript only because its fonts need a full import.\n\nMade by hulmgulm. Original: https://github.com/hulmgulm/trilium-icons\nLicense: WTFPL; the Noto Color Emoji font by Google is under the SIL Open Font License.",
+    "category": "themes",
     "contact": null,
     "author": "hulmgulm",
     "authorId": 12165268,

@@ -1,0 +1,17 @@
+{
+    "name": "Tomato Timer",
+    "description": "A Pomodoro timer under your notes: 25 minutes of work, then a 5 minute break, with a sound and a notification.\n\nReload the page after importing it. The countdown starts by itself. Change the times, sound and language in the config note.\n\nMade by Nriver. Original: https://github.com/Nriver/tomato-timer-widget\nLicense: AGPL-3.0.",
+    "contact": null,
+    "author": "Nriver",
+    "authorId": 6752679,
+    "source": "https://github.com/Nriver/tomato-timer-widget",
+    "commit": "1728f5795f057dffcbb58d827217e4a271bca379",
+    "license": "AGPL-3.0",
+    "scripts": "frontend",
+    "icon": "bx bx-timer",
+    "noteCount": 7,
+    "reviewed": true,
+    "published": "2026-12-29",
+    "updated": "2026-12-29",
+    "issue": null
+}

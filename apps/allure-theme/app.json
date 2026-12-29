@@ -1,0 +1,17 @@
+{
+    "name": "Allure Theme",
+    "description": "A minimalist theme with a light and a dark version that puts the focus on your note.\n\nTo use it, import it, open Options, then Appearance, choose the theme and reload the page. If TriliumPlus then offers its new theme, click Dismiss to keep this one.\n\nThis app contains no scripts. It is listed as using JavaScript only because its fonts need a full import.\n\nMade by JadeVane. Original: https://github.com/JadeVane/Allure\nLicense: MPL-2.0.",
+    "contact": null,
+    "author": "JadeVane",
+    "authorId": 34258753,
+    "source": "https://github.com/JadeVane/Allure",
+    "commit": "474b25a4f52530961b0e39222144524d0f5a0e5f",
+    "license": "MPL-2.0",
+    "scripts": "frontend",
+    "icon": "bx bx-palette",
+    "noteCount": 5,
+    "reviewed": true,
+    "published": "2026-12-29",
+    "updated": "2026-12-29",
+    "issue": null
+}

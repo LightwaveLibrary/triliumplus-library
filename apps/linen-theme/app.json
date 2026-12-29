@@ -1,0 +1,17 @@
+{
+    "name": "Linen Theme",
+    "description": "A minimal, airy light theme with a serif font for your notes.\n\nTo use it, import it, open Options, then Appearance, choose the theme and reload the page. If TriliumPlus then offers its new theme, click Dismiss to keep this one.\n\nThis app contains no scripts. It is listed as using JavaScript only because its fonts need a full import.\n\nMade by mondayrobot. Original: https://github.com/mondayrobot/trilium-linen-theme\nLicense: AGPL-3.0.",
+    "contact": null,
+    "author": "mondayrobot",
+    "authorId": 14164959,
+    "source": "https://github.com/mondayrobot/trilium-linen-theme",
+    "commit": "b254f0a0979f8e992e00033ef775bfafd727f3ee",
+    "license": "AGPL-3.0",
+    "scripts": "frontend",
+    "icon": "bx bx-palette",
+    "noteCount": 5,
+    "reviewed": true,
+    "published": "2026-12-29",
+    "updated": "2026-12-29",
+    "issue": null
+}

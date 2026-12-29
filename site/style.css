@@ -31,6 +31,8 @@ input[type=search] { flex: 1 1 260px; max-width: 420px; min-height: 42px; paddin
 .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
 .badge { padding: 1px 9px; border: 1px solid var(--line); border-radius: 99px; color: var(--muted); font-size: 13px; }
 .badge.backend, .badge.unreviewed { border-color: currentColor; color: var(--warn); }
+.elsewhere { margin-top: 48px; }
+.elsewhere ul { padding-left: 22px; }
 .how { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); max-width: 70ch; }
 .how ol { padding-left: 22px; }
 footer { padding: 20px 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; text-align: center; }

@@ -35,6 +35,8 @@ try {
     showLinks("submit", `${issues}submit-app.yml`);
     showLinks("report", `${issues}report-app.yml`);
     render();
+    $("links").replaceChildren(...(index.links ?? []).map(linkItem));
+    $("elsewhere").hidden = !index.links?.length;
 } catch (e) {
     console.error(e);
     $("status").textContent = "The apps can't be loaded right now. Try again in a few minutes.";
@@ -81,7 +83,7 @@ function open(app) {
         `by ${app.author} · updated ${app.updated} · ${app.noteCount} ${app.noteCount === 1 ? "note" : "notes"} · ${formatSize(app.size)}`,
         badges(app)
     );
-    $("details-description").textContent = app.description;
+    $("details-description").replaceChildren(...withLinks(app.description));
     $("details-contact").replaceChildren();
     if (app.contact) {
         const mail = create("a", "", app.contact);
@@ -92,6 +94,25 @@ function open(app) {
     $("accept").checked = false;
     $("download").disabled = true;
     $("details").showModal();
+}
+
+/** Splits a description so that its GitHub addresses become links. Other addresses stay text. */
+function withLinks(text) {
+    return text.split(/(https:\/\/github\.com\/[\w.-]+\/[\w.-]*\w)/).map((part, i) => i % 2 ? externalLink(part, part) : part);
+}
+
+function linkItem({ name, author, description, url }) {
+    const item = create("li");
+    item.append(externalLink(url, name), ` by ${author}. ${description}`);
+    return item;
+}
+
+function externalLink(url, text) {
+    const link = create("a", "", text);
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    return link;
 }
 
 function formatSize(bytes) {

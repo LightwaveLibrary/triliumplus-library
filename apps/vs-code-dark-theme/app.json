@@ -1,0 +1,17 @@
+{
+    "name": "VS Code Dark Theme",
+    "description": "A dark theme inspired by the default dark theme of Visual Studio Code.\n\nTo use it, import it, open Options, then Appearance, choose the theme and reload the page. If TriliumPlus then offers its new theme, click Dismiss to keep this one.\n\nMade by greengeek. Original: https://github.com/greengeek/trilium-vscode-dark-theme\nLicense: GPL-3.0.",
+    "contact": null,
+    "author": "greengeek",
+    "authorId": 47870136,
+    "source": "https://github.com/greengeek/trilium-vscode-dark-theme",
+    "commit": "2aa9da03b97e075412e21a8f40a8fc6ee87585bc",
+    "license": "GPL-3.0",
+    "scripts": "none",
+    "icon": "bx bx-palette",
+    "noteCount": 3,
+    "reviewed": true,
+    "published": "2026-12-29",
+    "updated": "2026-12-29",
+    "issue": null
+}

@@ -1,0 +1,17 @@
+{
+    "name": "Swap Enter",
+    "description": "Swaps Enter and Shift+Enter in text notes, so Enter starts a new line and Shift+Enter a new paragraph. Lists keep working as usual.\n\nReload the page after importing it.\n\nMade by Nriver. Original: https://github.com/Nriver/swap-enter-widget\nLicense: AGPL-3.0.",
+    "contact": null,
+    "author": "Nriver",
+    "authorId": 6752679,
+    "source": "https://github.com/Nriver/swap-enter-widget",
+    "commit": "027a3373cfdc6ba6076b6761d4250cb989ae4c8d",
+    "license": "AGPL-3.0",
+    "scripts": "frontend",
+    "icon": "bx bx-transfer",
+    "noteCount": 3,
+    "reviewed": true,
+    "published": "2026-12-29",
+    "updated": "2026-12-29",
+    "issue": null
+}

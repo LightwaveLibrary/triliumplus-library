@@ -1,0 +1,17 @@
+{
+    "name": "Chameleon Theme",
+    "description": "A theme with a light and a dark version whose colors all follow one accent color that you can change.\n\nTo use it, import it, open Options, then Appearance, choose the theme and reload the page. If TriliumPlus then offers its new theme, click Dismiss to keep this one.\n\nThis app contains no scripts. It is listed as using JavaScript only because its fonts need a full import.\n\nMade by DavidFuchs. Original: https://github.com/DavidFuchs/trilium-chameleon-theme\nLicense: MIT.",
+    "contact": null,
+    "author": "DavidFuchs",
+    "authorId": 749615,
+    "source": "https://github.com/DavidFuchs/trilium-chameleon-theme",
+    "commit": "2d579d1db5b179398fb21f3acfcfeddcad35e220",
+    "license": "MIT",
+    "scripts": "frontend",
+    "icon": "bx bx-palette",
+    "noteCount": 6,
+    "reviewed": true,
+    "published": "2026-12-29",
+    "updated": "2026-12-29",
+    "issue": null
+}

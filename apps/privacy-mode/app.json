@@ -1,0 +1,17 @@
+{
+    "name": "Privacy Mode",
+    "description": "Blurs the note tree, titles and tabs with one click, or locks the screen behind a password when you step away.\n\nIt only hides what is on the screen. It doesn't encrypt your notes, so use protected notes for real secrets.\n\nReload the page after importing it, then use the eye and lock buttons in the title bar of a note.\n\nMade by Nriver. Original: https://github.com/Nriver/privacy-mode\nLicense: AGPL-3.0.",
+    "contact": null,
+    "author": "Nriver",
+    "authorId": 6752679,
+    "source": "https://github.com/Nriver/privacy-mode",
+    "commit": "ea349b2458f300ad3f8485dcc15f9a06f0ed3935",
+    "license": "AGPL-3.0",
+    "scripts": "frontend",
+    "icon": "bx bx-low-vision",
+    "noteCount": 5,
+    "reviewed": true,
+    "published": "2026-12-29",
+    "updated": "2026-12-29",
+    "issue": null
+}
